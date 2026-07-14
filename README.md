@@ -1,0 +1,191 @@
+# 🚀 Order Matching Engine (C++)
+
+A high-performance console-based Order Matching Engine built in **C++** using the Standard Template Library (STL). The project simulates the core functionality of a stock exchange by maintaining Buy and Sell order books and automatically matching compatible orders using **price-time priority**.
+
+---
+
+## 📌 Features
+
+- Interactive console-based interface
+- Place Buy Orders
+- Place Sell Orders
+- Automatic order matching
+- Partial order execution
+- Trade history
+- Separate Buy and Sell order books
+- Modular C++ project structure
+- Uses STL Priority Queues with custom comparators
+
+---
+
+## 🏗️ Project Architecture
+
+```
+                    User
+                      │
+                      ▼
+               +--------------+
+               |   main.cpp   |
+               +------+-------+
+                      |
+                      ▼
+               +--------------+
+               |  OrderBook   |
+               +------+-------+
+                 /           \
+                /             \
+         Buy Priority      Sell Priority
+            Queue             Queue
+         (Max Heap)         (Min Heap)
+                \             /
+                 \           /
+                  ▼         ▼
+               Matching Engine
+                      |
+                      ▼
+                Trade History
+```
+
+---
+
+## 📂 Project Structure
+
+```
+Order-Matching-Engine/
+│
+├── include/
+│   ├── Order.h
+│   ├── Trade.h
+│   ├── Comparators.h
+│   └── OrderBook.h
+│
+├── src/
+│   ├── main.cpp
+│   ├── Order.cpp
+│   ├── Trade.cpp
+│   └── OrderBook.cpp
+│
+├── tests/
+├── docs/
+├── README.md
+├── CMakeLists.txt
+└── .gitignore
+```
+
+---
+
+## ⚙️ Technologies Used
+
+- C++17
+- STL
+- Priority Queue
+- Vector
+- Object-Oriented Programming
+
+---
+
+## 🧠 Data Structures Used
+
+| Data Structure | Purpose |
+|---------------|---------|
+| Priority Queue | Maintain Buy and Sell Order Books |
+| Vector | Store Trade History |
+| Classes | Encapsulate Orders, Trades and Matching Logic |
+
+---
+
+## 🔄 Matching Logic
+
+1. User places a Buy or Sell order.
+2. Order is inserted into the corresponding priority queue.
+3. Engine checks whether the highest Buy price is greater than or equal to the lowest Sell price.
+4. If matched:
+   - Trade is executed.
+   - Remaining quantities are updated.
+   - Partially filled orders are reinserted.
+5. Trade is recorded in Trade History.
+
+---
+
+## ⏱️ Time Complexity
+
+| Operation | Complexity |
+|-----------|------------|
+| Add Order | O(log n) |
+| Match Order | O(log n) |
+| Best Buy/Sell | O(1) |
+| Trade History | O(n) |
+
+---
+
+## ▶️ Build
+
+### Using g++
+
+```bash
+g++ src/main.cpp src/Order.cpp src/Trade.cpp src/OrderBook.cpp -o OrderMatchingEngine
+```
+
+Run:
+
+```bash
+./OrderMatchingEngine
+```
+
+---
+
+## 💻 Sample Output
+
+```
+=================================
+      ORDER MATCHING ENGINE
+=================================
+
+1. Place BUY Order
+2. Place SELL Order
+3. Display Order Book
+4. Display Trade History
+5. Exit
+
+Enter Choice : 1
+
+Enter User ID : 101
+Enter Price   : 510
+Enter Quantity: 5
+
+BUY Order Added Successfully!
+
+===== TRADE EXECUTED =====
+Buyer : 101
+Seller: 201
+Price : 505
+Qty   : 3
+```
+
+---
+
+## 🚀 Future Improvements
+
+- Order cancellation
+- Order modification
+- Display complete order book
+- File persistence
+- Multithreaded order processing
+- Unit tests
+- Performance benchmarking
+- CMake build automation
+- Price-Time priority enhancement
+- Market and Limit orders
+
+---
+
+## 👨‍💻 Author
+
+**Prathmesh Mali**
+
+Built as a systems programming project to strengthen understanding of:
+- Data Structures
+- STL
+- Heap-based Algorithms
+- Object-Oriented Design
+- Software Engineering Practices
