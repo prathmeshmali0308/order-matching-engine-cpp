@@ -4,11 +4,10 @@ A high-performance console-based Order Matching Engine built in **C++** using th
 
 ---
 
-## 📌 Features are
+## 📌 Features
 
 - Interactive console-based interface
-- Place Buy Orders
-- Place Sell Orders
+- Place buy and sell orders
 - Automatic order matching
 - Partial order execution
 - Trade history
