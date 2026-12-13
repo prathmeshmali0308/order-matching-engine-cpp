@@ -62,7 +62,7 @@ Order-Matching-Engine/
 │   ├── main.cpp
 │   ├── Order.cpp
 │   ├── Trade.cpp
-│   └── OrderBook.cpp
+│   └── Orderbook.cpp
 │
 ├── tests/
 ├── docs/
@@ -122,7 +122,7 @@ Order-Matching-Engine/
 ### Using g++
 
 ```bash
-g++ src/main.cpp src/Order.cpp src/Trade.cpp src/OrderBook.cpp -o OrderMatchingEngine
+g++ src/main.cpp src/Order.cpp src/Trade.cpp src/Orderbook.cpp -o OrderMatchingEngine
 ```
 
 Run:
