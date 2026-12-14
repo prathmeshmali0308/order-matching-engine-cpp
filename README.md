@@ -99,10 +99,12 @@ Order-Matching-Engine/
 2. Order is inserted into the corresponding priority queue.
 3. Engine checks whether the highest Buy price is greater than or equal to the lowest Sell price.
 4. If matched:
-   - Trade is executed.
+   - The trade executes at the sell order's price for the smaller of the two remaining quantities.
    - Remaining quantities are updated.
    - Partially filled orders are reinserted.
-5. Trade is recorded in Trade History.
+5. The engine records each trade in the trade history and repeats until one side is empty or the best buy price falls below the best sell price.
+
+**Example:** If the only sell order is for 3 units at 505 and a buyer bids 510 for 5 units, 3 units trade at 505. The remaining 2 units stay on the buy side at 510.
 
 ---
 
