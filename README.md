@@ -137,6 +137,8 @@ Run:
 
 ## 💻 Sample Output
 
+To reproduce this trade, start with an empty order book. Choose `2` (SELL) and enter user ID `201`, price `505`, and quantity `3`. When the menu returns, place the buy order shown below.
+
 ```
 =================================
       ORDER MATCHING ENGINE
@@ -154,13 +156,12 @@ Enter User ID : 101
 Enter Price   : 510
 Enter Quantity: 5
 
-BUY Order Added Successfully!
-
 ===== TRADE EXECUTED =====
 Buyer : 101
 Seller: 201
 Price : 505
 Qty   : 3
+==========================
 ```
 
 ---
