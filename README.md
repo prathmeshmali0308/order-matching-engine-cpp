@@ -110,12 +110,15 @@ Order-Matching-Engine/
 
 ## ⏱️ Time Complexity
 
-| Operation | Complexity |
-|-----------|------------|
-| Add Order | O(log n) |
-| Match Order | O(log n) |
-| Best Buy/Sell | O(1) |
-| Trade History | O(n) |
+Let `n` be the number of open orders just after insertion, `k` the number of trades the incoming order triggers, and `t` the number of recorded trades.
+
+| Operation | Amortized time |
+|-----------|----------------|
+| Insert into a priority queue | O(log n) |
+| Process one trade | O(log n) |
+| Submit an order including all matches (`addOrder`) | O((k + 1) log n) |
+| Look up the best buy and sell orders | O(1) |
+| Display all recorded trades | O(t) |
 
 ---
 
