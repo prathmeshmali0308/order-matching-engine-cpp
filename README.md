@@ -1,6 +1,6 @@
 # 🚀 Order Matching Engine (C++)
 
-A high-performance console-based Order Matching Engine built in **C++** using the Standard Template Library (STL). The project simulates the core functionality of a stock exchange by maintaining Buy and Sell order books and automatically matching compatible orders using **price-time priority**.
+A high-performance console-based Order Matching Engine built in **C++** using the Standard Template Library (STL). The project simulates the core functionality of a stock exchange by maintaining Buy and Sell order books and automatically matching compatible orders using **price priority**.
 
 ---
 
@@ -95,6 +95,8 @@ Order-Matching-Engine/
 
 ## 🔄 Matching Logic
 
+The engine prioritizes the highest bid and the lowest ask. Both queue comparators use only price, so orders on the same side at the same price have no guaranteed first-in, first-out (FIFO) order.
+
 1. User places a Buy or Sell order.
 2. Order is inserted into the corresponding priority queue.
 3. Engine checks whether the highest Buy price is greater than or equal to the lowest Sell price.
@@ -179,7 +181,7 @@ Qty   : 3
 - Unit tests
 - Performance benchmarking
 - CMake build automation
-- Price-Time priority enhancement
+- Use arrival order to break ties between orders at the same price
 - Market and Limit orders
 
 ---
