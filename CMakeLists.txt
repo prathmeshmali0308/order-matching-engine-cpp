@@ -12,5 +12,5 @@ add_executable(
     src/main.cpp
     src/Order.cpp
     src/Trade.cpp
-    src/OrderBook.cpp
+    src/Orderbook.cpp
 )
