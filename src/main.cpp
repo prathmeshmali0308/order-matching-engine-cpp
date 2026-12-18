@@ -1,8 +1,25 @@
 #include "../include/OrderBook.h"
 
+#include <cmath>
 #include <iostream>
+#include <sstream>
+#include <string>
 
 using namespace std;
+
+template <typename T>
+bool readNumber(const char* prompt, T& value) {
+    string token;
+    while (true) {
+        cout << prompt;
+        if (!(cin >> token))
+            return false;
+        istringstream input(token);
+        if (input >> value && input.eof())
+            return true;
+        cout << "Invalid number. Try again.\n";
+    }
+}
 
 int main() {
 
@@ -23,44 +40,28 @@ int main() {
     cout << "4. Display Trade History\n";
     cout << "5. Exit\n";
 
-    cout << "\nEnter Choice : ";
-    cin >> choice;
+    if (!readNumber("\nEnter Choice : ", choice))
+        break;
 
     switch(choice) {
 
-        case 1: {
-            int userId;
-            double price;
-            int quantity;
-
-            cout << "Enter User ID : ";
-            cin >> userId;
-            cout << "Enter Price   : ";
-            cin >> price;
-            cout << "Enter Quantity: ";
-            cin >> quantity;
-
-            Order order(nextOrderId++, userId, BUY, price, quantity);
-            book.addOrder(order);
-
-            break;
-        }
-
+        case 1:
         case 2: {
             int userId;
             double price;
             int quantity;
+            if (!readNumber("Enter User ID : ", userId) ||
+                !readNumber("Enter Price   : ", price) ||
+                !readNumber("Enter Quantity: ", quantity))
+                return 0;
 
-            cout << "Enter User ID : ";
-            cin >> userId;
-            cout << "Enter Price   : ";
-            cin >> price;
-            cout << "Enter Quantity: ";
-            cin >> quantity;
+            if (!isfinite(price) || price <= 0 || quantity <= 0) {
+                cout << "Price and quantity must be positive. Order rejected.\n";
+                break;
+            }
 
-            Order order(nextOrderId++, userId, SELL, price, quantity);
+            Order order(nextOrderId++, userId, choice == 1 ? BUY : SELL, price, quantity);
             book.addOrder(order);
-
             break;
         }
 
