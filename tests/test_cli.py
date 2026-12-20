@@ -41,6 +41,19 @@ class ConsoleTests(unittest.TestCase):
                     self.assertIn("No Buy Orders", output)
                     self.assertIn("No Sell Orders", output)
 
+    def test_buy_fills_cheapest_sell_first_across_price_levels(self):
+        # Submit the higher ask first. The buy reaches it only after filling the lower ask.
+        output = self.console("2 201 105 4  2 202 100 2  1 101 105 5  3 5")
+        first = "Buyer : 101\nSeller: 202\nPrice : 100\nQty   : 2"
+        second = "Buyer : 101\nSeller: 201\nPrice : 105\nQty   : 3"
+        self.assertEqual(output.count("TRADE EXECUTED"), 2)
+        self.assertIn(first, output)
+        self.assertIn(second, output)
+        self.assertLess(output.index(first), output.index(second))
+        self.assertIn("No Buy Orders", output)
+        self.assertIn("Best SELL", output)
+        self.assertIn("Remaining: 1", output)
+
     def test_retry_bad_fields_and_complete_partial_fill(self):
         # Retry the menu, user ID, overflowing price and fractional quantity.
         output = self.console("x 2 201 505 3 1 bad 101 1e999 510 2.5 5 3 5")
