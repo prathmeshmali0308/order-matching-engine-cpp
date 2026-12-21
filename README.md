@@ -1,101 +1,10 @@
-# 🚀 Order Matching Engine (C++)
+# Order Matching Engine
 
-A high-performance console-based Order Matching Engine built in **C++** using the Standard Template Library (STL). The project simulates the core functionality of a stock exchange by maintaining Buy and Sell order books and automatically matching compatible orders using **price priority**.
+A single-threaded C++17 simulator for limit orders on one instrument. Orders and trades live in memory for one console session.
 
----
+## Matching rules
 
-## 📌 Features
-
-- Interactive console-based interface
-- Place buy and sell orders
-- Automatic order matching
-- Partial order execution
-- Trade history
-- Separate Buy and Sell order books
-- Modular C++ project structure
-- Uses STL Priority Queues with custom comparators
-
----
-
-## 🏗️ Project Architecture
-
-```
-                    User
-                      │
-                      ▼
-               +--------------+
-               |   main.cpp   |
-               +------+-------+
-                      |
-                      ▼
-               +--------------+
-               |  OrderBook   |
-               +------+-------+
-                 /           \
-                /             \
-         Buy Priority      Sell Priority
-            Queue             Queue
-         (Max Heap)         (Min Heap)
-                \             /
-                 \           /
-                  ▼         ▼
-               Matching Engine
-                      |
-                      ▼
-                Trade History
-```
-
----
-
-## 📂 Project Structure
-
-```
-Order-Matching-Engine/
-│
-├── include/
-│   ├── Order.h
-│   ├── Trade.h
-│   ├── Comparators.h
-│   └── OrderBook.h
-│
-├── src/
-│   ├── main.cpp
-│   ├── Order.cpp
-│   ├── Trade.cpp
-│   └── Orderbook.cpp
-│
-├── tests/
-├── docs/
-├── README.md
-├── CMakeLists.txt
-└── .gitignore
-```
-
----
-
-## ⚙️ Technologies Used
-
-- C++17
-- STL
-- Priority Queue
-- Vector
-- Object-Oriented Programming
-
----
-
-## 🧠 Data Structures Used
-
-| Data Structure | Purpose |
-|---------------|---------|
-| Priority Queue | Maintain Buy and Sell Order Books |
-| Vector | Store Trade History |
-| Classes | Encapsulate Orders, Trades and Matching Logic |
-
----
-
-## 🔄 Matching Logic
-
-The engine prioritizes the highest bid and the lowest ask. Both queue comparators use only price, so orders on the same side at the same price have no guaranteed first-in, first-out (FIFO) order.
+The highest bid and lowest ask have priority. Equal prices use arrival order, including after a partial fill. Each submission gets a sequence number independent of user and order IDs.
 
 1. User places a Buy or Sell order.
 2. Order is inserted into the corresponding priority queue.
@@ -129,7 +38,7 @@ Let `n` be the number of open orders just after insertion, `k` the number of tra
 ### Using g++
 
 ```bash
-g++ src/main.cpp src/Order.cpp src/Trade.cpp src/Orderbook.cpp -o OrderMatchingEngine
+g++ -std=c++17 src/main.cpp src/Order.cpp src/Trade.cpp src/Orderbook.cpp -o OrderMatchingEngine
 ```
 
 Run:
@@ -171,28 +80,14 @@ Qty   : 3
 
 ---
 
-## 🚀 Future Improvements
+## Tests
 
-- Order cancellation
-- Order modification
-- Display complete order book
-- File persistence
-- Multithreaded order processing
-- Unit tests
-- Performance benchmarking
-- CMake build automation
-- Use arrival order to break ties between orders at the same price
-- Market and Limit orders
+Run `python tests/test_cli.py` with Python 3.8+ and g++ on PATH. The suite compiles in a temporary directory and exercises both queues, partial fills, invalid input and end-of-file handling.
 
----
+## Scope
 
-## 👨‍💻 Author
+Prices use floating point. The simulator permits self-matching and assumes trusted local input. It does not enforce exchange tick sizes, authenticate users or bound trade history. Keep it separate from real funds and trading infrastructure.
 
-**Prathmesh Mali**
+## Author
 
-Built as a systems programming project to strengthen understanding of:
-- Data Structures
-- STL
-- Heap-based Algorithms
-- Object-Oriented Design
-- Software Engineering Practices
+Prathmesh Mali

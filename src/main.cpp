@@ -1,5 +1,6 @@
 #include "../include/OrderBook.h"
 
+#include <limits>
 #include <cmath>
 #include <iostream>
 #include <sstream>
@@ -60,6 +61,10 @@ int main() {
                 break;
             }
 
+            if (nextOrderId == std::numeric_limits<int>::max()) {
+                cerr << "Order ID limit reached. Ending session.\n";
+                return 1;
+            }
             Order order(nextOrderId++, userId, choice == 1 ? BUY : SELL, price, quantity);
             book.addOrder(order);
             break;

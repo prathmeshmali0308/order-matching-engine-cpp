@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <cstdint>
 
 using namespace std;
 
@@ -13,6 +14,7 @@ enum OrderType
 class Order
 {
 public:
+    std::uint64_t arrival = 0;
     int orderId;
     int userId;
     OrderType type;

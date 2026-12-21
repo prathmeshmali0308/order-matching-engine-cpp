@@ -1,4 +1,6 @@
 #include "../include/OrderBook.h"
+#include <algorithm>
+#include <limits>
 #include <cmath>
 #include <stdexcept>
 
@@ -9,7 +11,13 @@ void OrderBook::addOrder(Order order)
     if (order.remainingQty <= 0 || order.remainingQty > order.quantity)
         throw std::invalid_argument("Remaining quantity must be between 1 and the order quantity");
 
-    if(order.type == BUY)
+    if (order.type != BUY && order.type != SELL)
+        throw std::invalid_argument("Unknown order side");
+    if (nextArrival == std::numeric_limits<std::uint64_t>::max())
+        throw std::overflow_error("Order sequence exhausted");
+    order.arrival = nextArrival++;
+
+    if (order.type == BUY)
         buyOrders.push(order);
     else
         sellOrders.push(order);

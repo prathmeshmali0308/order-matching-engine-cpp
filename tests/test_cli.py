@@ -27,6 +27,21 @@ class ConsoleTests(unittest.TestCase):
             check=True, timeout=2,
         ).stdout
 
+    def test_equal_prices_preserve_fifo_after_partial_fill(self):
+        for side, other, label in ((1, 2, "Buyer : "), (2, 1, "Seller: ")):
+            with self.subTest(side=side):
+                orders = " ".join(f"{side} {i} 100 2" for i in range(11, 15))
+                out = self.console(f"{orders} {other} 20 100 1 {other} 21 100 7 3 5")
+                ids = [line[len(label):] for line in out.splitlines() if line.startswith(label)]
+                self.assertEqual(ids, ["11", "11", "12", "13", "14"])
+                self.assertIn("No Buy Orders", out)
+                self.assertIn("No Sell Orders", out)
+
+    def test_uncrossed_orders_remain_open(self):
+        out = self.console("1 10 99 3 2 20 100 3 3 5")
+        self.assertNotIn("TRADE EXECUTED", out)
+        self.assertEqual(out.count("Remaining: 3"), 2)
+
     def test_eof_at_menu_or_during_order(self):
         for commands in ("", "1", "2 101", "1 101 510", "invalid"):
             with self.subTest(commands=commands):

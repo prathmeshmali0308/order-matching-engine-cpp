@@ -1,4 +1,11 @@
 *.exe
+/OrderMatchingEngine
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
 build/
 .vscode/
 *.o
