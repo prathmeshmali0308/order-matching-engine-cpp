@@ -1,7 +1,14 @@
 #include "../include/OrderBook.h"
+#include <cmath>
+#include <stdexcept>
 
 void OrderBook::addOrder(Order order)
 {
+    if (!std::isfinite(order.price) || order.price <= 0)
+        throw std::invalid_argument("Order price must be finite and positive");
+    if (order.remainingQty <= 0 || order.remainingQty > order.quantity)
+        throw std::invalid_argument("Remaining quantity must be between 1 and the order quantity");
+
     if(order.type == BUY)
         buyOrders.push(order);
     else
